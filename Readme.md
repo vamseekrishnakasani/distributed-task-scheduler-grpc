@@ -556,13 +556,13 @@ This project is for educational and portfolio purposes.
 
 ---
 
-## 👤 Author
+## Author
 
 **Vamsee Krishna Kasani**
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Built using gRPC framework by Google
 - Protocol Buffers for serialization
