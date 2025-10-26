@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package taskscheduler;
+
+// Task definition
+message Task {
+  string task_id = 1;
+  string task_type = 2;
+  string payload = 3;
+  int32 priority = 4;
+}
+
+// Task result
+message TaskResult {
+  string task_id = 1;
+  bool success = 2;
+  string result = 3;
+  string error_message = 4;
+}
+
+// Worker registration
+message WorkerInfo {
+  string worker_id = 1;
+  string hostname = 2;
+  int32 capacity = 3;
+}
+
+// Health check
+message HealthCheckRequest {
+  string worker_id = 1;
+}
+
+message HealthCheckResponse {
+  bool healthy = 1;
+  int32 active_tasks = 2;
+}
+
+// Service definitions
+service TaskScheduler {
+  // Worker registers with scheduler
+  rpc RegisterWorker(WorkerInfo) returns (stream Task);
+  
+  // Worker reports task completion
+  rpc ReportTaskResult(TaskResult) returns (Acknowledgment);
+  
+  // Health check
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message Acknowledgment {
+  bool success = 1;
+  string message = 2;
+}
